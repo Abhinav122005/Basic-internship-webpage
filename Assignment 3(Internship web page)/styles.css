@@ -1,0 +1,158 @@
+/* General Reset and Typography */
+:root {
+    --primary-color: #3b82f6; /* Blue for primary accents */
+    --secondary-color: #a6c8ed; /* Green for featured/success */
+    --text-color: #1f2937; /* Dark text */
+    --light-bg: #f3f4f6; /* Light gray background */
+    --card-bg: #ffffff; /* White card background */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--light-bg);
+    color: var(--text-color);
+    line-height: 1.6;
+    padding: 20px;
+}
+
+/* Main Heading */
+h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 40px;
+    letter-spacing: -1px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Internship Grid Layout (Flexbox & Grid) */
+.internship-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Individual Card Styling */
+.internship-card {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 
+                0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    flex: 1 1 calc(50% - 30px); /* 2 cards per row on larger screens */
+    min-width: 300px; /* Ensures a good minimum size */
+    display: flex;
+    flex-direction: column;
+}
+
+.internship-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 
+                0 10px 10px -5px rgba(0, 0, 0, 0.08);
+}
+
+/* Featured Card (Example: Python) */
+.featured-card {
+    background: linear-gradient(135deg, var(--secondary-color), #34d399); /* Green Gradient */
+    color: white;
+}
+
+.featured-card h2 {
+    color: white;
+}
+
+.featured-card li {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Card Heading */
+.internship-card h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+}
+
+/* List/Details Styling */
+.internship-card ul {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: auto; /* Pushes the button to the bottom */
+}
+
+.internship-card li {
+    margin-bottom: 10px;
+    padding-left: 1.2em; /* Space for the custom bullet */
+    position: relative;
+    font-size: 1rem;
+}
+
+.internship-card li::before {
+    content: "🚀"; /* Custom bullet point */
+    position: absolute;
+    left: 0;
+    font-size: 0.8em;
+}
+
+/* Button Styling */
+.btn {
+    display: inline-block;
+    padding: 10px 25px;
+    margin-top: 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    text-align: center;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+
+    /* Default Button Style */
+    background-color: var(--primary-color);
+    color: white;
+    border: 2px solid var(--primary-color);
+}
+
+.btn:hover {
+    background-color: #2563eb;
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* Featured Button Style */
+.featured-btn {
+    background-color: white;
+    color: var(--secondary-color);
+    border: 2px solid white;
+}
+
+.featured-btn:hover {
+    background-color: var(--light-bg);
+    color: var(--secondary-color);
+    border: 2px solid var(--light-bg);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .internship-grid {
+        gap: 20px;
+    }
+    .internship-card {
+        flex: 1 1 100%; /* 1 card per row on small screens */
+    }
+    h1 {
+        font-size: 2.5rem;
+    }
+}
